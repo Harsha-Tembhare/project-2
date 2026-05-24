@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Atelier Vertex - An immersive virtual 3D showroom experience showcasing luxury minimalist architecture and bespoke furniture design.">
+  <title>ATELIER VERTEX — Architectural Showroom</title>
+  
+  <!-- Modern Luxury Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Project styling sheet (loaded dynamically by Vite) -->
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+
+  <!-- Custom Dual-Layer Trailing LERP Cursor -->
+  <div class="custom-cursor-dot" id="cursorDot"></div>
+  <div class="custom-cursor-ring" id="cursorRing"></div>
+
+  <!-- Header / Navigation Bar -->
+  <header class="floating-header">
+    <a href="#" class="brand-logo">ATELIER VERTEX</a>
+    
+    <nav class="nav-links">
+      <a href="#hero">Entrance</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#showroom-3d">3D Tour</a>
+      <a href="#gallery">Exhibitions</a>
+      <a href="#collection">Collection</a>
+      <a href="#timeline">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    
+    <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+      <span class="hamburger-line"></span>
+    </button>
+  </header>
+
+  <!-- Responsive Fullscreen Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-nav-links">
+      <a href="#hero">Entrance</a>
+      <a href="#philosophy">Philosophy</a>
+      <a href="#showroom-3d">3D Tour</a>
+      <a href="#gallery">Exhibitions</a>
+      <a href="#collection">Collection</a>
+      <a href="#timeline">Process</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+
+  <!-- MAIN SCROLL-SNAP CONTAINER -->
+  <main class="scroll-container">
+
+    <!-- SECTION 1: Fullscreen 3D Moving Hero -->
+    <section class="scroll-section hero-section" id="hero">
+      <div class="hero-3d-wrapper" id="hero3dWrapper">
+        <div class="hero-visual-fullscreen" id="heroVisualFullscreen">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1920&auto=format&fit=crop" alt="Immersive Luxury Architecture" class="hero-bg-image">
+          <!-- Subtle Dark/Beige Overlay to merge elements -->
+          <div class="hero-video-overlay"></div>
+        </div>
+      </div>
+
+      <!-- Giant architectural ghost letter layer in the background -->
+      <div class="hero-ghost-title">VERTÈX</div>
+
+      <!-- Hero Overlaid Content (Frosted glass architectural showstopper panel centered) -->
+      <div class="hero-panel-container">
+        <div class="hero-panel reveal-el">
+          <span class="hero-subtitle">ATELIER VERTÈX &bull; PARIS</span>
+          <h1 class="hero-title">The Silence<br>of <em>Volume</em></h1>
+          <p class="hero-desc">Explore raw travertine column volumes, architectural plaster facades, and bespoke sculptural furniture through an immersive cinematic digital walkthrough.</p>
+          
+          <div class="hero-actions">
+            <a href="#showroom-3d" class="hero-primary-btn">
+              <span class="btn-text">WALK THE SHOWROOM</span>
+              <span class="btn-bg"></span>
+            </a>
+            <a href="#philosophy" class="hero-secondary-link">
+              <span class="link-text">Read Manifesto</span>
+              <span class="link-arrow">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- High-fashion vertical looping scroll indicator -->
+      <a href="#philosophy" class="luxury-scroll-indicator" aria-label="Scroll Down">
+        <span class="scroll-line-container">
+          <span class="scroll-line"></span>
+        </span>
+        <span class="scroll-tag">EXPLORE ATELIER</span>
+      </a>
+    </section>
+
+    <!-- SECTION 2: Brand Philosophy & Mask Reveal -->
+    <section class="scroll-section philosophy-section" id="philosophy">
+      <div class="philosophy-grid">
+        <!-- Left Column: Architectural Photo with Custom Mask Reveal on Scroll -->
+        <div class="philosophy-visual">
+          <div class="philosophy-img-mask">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=1200&auto=format&fit=crop" alt="Minimalist Limestone Vault" class="philosophy-img">
+          </div>
+        </div>
+        
+        <!-- Right Column: Editorial brand statement and statistics -->
+        <div class="philosophy-text reveal-right">
+          <span class="section-label">01 / BRAND MANIFESTO</span>
+          <h2 class="philosophy-heading">Space is the ultimate luxury.</h2>
+          <p class="philosophy-paragraph">We curate digital and physical ateliers characterized by silent geometry. Every raw corner, travertine slab, and solid oak block is selected to create a sensory harbor. We do not design for the eye; we design for the soul through tactile restraint.</p>
+          
+          <div class="philosophy-stats">
+            <div class="stat-item">
+              <span class="stat-num">01</span>
+              <span class="stat-label">3D PERSPECTIVE</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">02</span>
+              <span class="stat-label">360° SPATIAL VIEW</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-num">03</span>
+              <span class="stat-label">TACTILE SHIFT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3D: Immersive 360° Showroom Walkthrough -->
+    <section class="scroll-section showroom-3d-section" id="showroom-3d">
+      
+      <!-- Architectural Viewfinder SVG Overlay (Buttery Smooth Self-Drawing Lines) -->
+      <svg class="tour-blueprint-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <!-- Viewfinder Corners -->
+        <path class="tour-blueprint-line" d="M 40 100 L 40 40 L 100 40" />
+        <path class="tour-blueprint-line" d="M 900 40 L 960 40 L 960 100" />
+        <path class="tour-blueprint-line" d="M 40 900 L 40 960 L 100 960" />
+        <path class="tour-blueprint-line" d="M 900 960 L 960 960 L 960 900" />
+        
+        <!-- Central Focus Target -->
+        <circle class="tour-blueprint-line" cx="500" cy="500" r="50" />
+        <circle class="tour-blueprint-line" cx="500" cy="500" r="8" fill="none" />
+        
+        <!-- Alignment Crosshairs -->
+        <path class="tour-blueprint-line" d="M 410 500 L 440 500" />
+        <path class="tour-blueprint-line" d="M 560 500 L 590 500" />
+        <path class="tour-blueprint-line" d="M 500 410 L 500 440" />
+        <path class="tour-blueprint-line" d="M 500 560 L 500 590" />
+        
+        <!-- Outer Framed Boundaries -->
+        <path class="tour-blueprint-line" d="M 120 40 L 880 40" />
+        <path class="tour-blueprint-line" d="M 120 960 L 880 960" />
+        <path class="tour-blueprint-line" d="M 40 120 L 40 880" />
+        <path class="tour-blueprint-line" d="M 960 120 L 960 880" />
+      </svg>
+
+      <div class="showroom-3d-overlay">
+        <span class="section-label" style="color: var(--accent-gold);">02 / 360° IMMERSION</span>
+        <h2 class="showroom-3d-title">Virtual Architectural<br>Showroom</h2>
+        <p class="showroom-3d-desc">Step directly inside our virtual physical space. Click and drag your mouse to pan 360° in three dimensions. Discover our signature elements, textures, and bespoke concrete volumes in real-time.</p>
+      </div>
+
+      <!-- Pulse Hotspot 1 -->
+      <div class="hotspot-projected hotspot-1">
+        <div class="hotspot-trigger">
+          <div class="hotspot-ring"></div>
+          <div class="hotspot-dot"></div>
+        </div>
+        <div class="hotspot-card">
+          <span class="hotspot-card-tag">ATELIER ORIGINALS</span>
+          <h4 class="hotspot-card-title">Aurelia Lounge</h4>
+          <p class="hotspot-card-desc">Bespoke lounge chair crafted from solid walnut and textured bouclé wool fabric.</p>
+          <div class="hotspot-card-footer">
+            <span class="hotspot-card-price">$4,250</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pulse Hotspot 2 -->
+      <div class="hotspot-projected hotspot-2">
+        <div class="hotspot-trigger">
+          <div class="hotspot-ring"></div>
+          <div class="hotspot-dot"></div>
+        </div>
+        <div class="hotspot-card">
+          <span class="hotspot-card-tag">BRASSWORKS</span>
+          <h4 class="hotspot-card-title">Sienna Pendant</h4>
+          <p class="hotspot-card-desc">Heavy brushed brass suspension fixture creating focused soft-glow illumination fields.</p>
+          <div class="hotspot-card-footer">
+            <span class="hotspot-card-price">$2,100</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pulse Hotspot 3 -->
+      <div class="hotspot-projected hotspot-3">
+        <div class="hotspot-trigger">
+          <div class="hotspot-ring"></div>
+          <div class="hotspot-dot"></div>
+        </div>
+        <div class="hotspot-card">
+          <span class="hotspot-card-tag">STONE LAB</span>
+          <h4 class="hotspot-card-title">Monolith Column</h4>
+          <p class="hotspot-card-desc">Sculptured side table carved entirely from solid raw travertine blocks.</p>
+          <div class="hotspot-card-footer">
+            <span class="hotspot-card-price">$3,800</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="showroom-3d-instructions">
+        <div class="mouse-icon"></div>
+        <span>DRAG TO PAN 360° | SCROLL TO WALK</span>
+      </div>
+
+      <!-- Dedicated WebGL canvas -->
+      <canvas id="showroom3dCanvas"></canvas>
+    </section>
+
+    <!-- SECTION 4: Asymmetric Exhibition Gallery -->
+    <section class="scroll-section gallery-section" id="gallery">
+      <div class="gallery-container">
+        <div class="gallery-header">
+          <span class="section-label">03 / SPATIAL CAPTURES</span>
+          <h2 class="gallery-title">Permanent Exhibition</h2>
+        </div>
+        
+        <div class="gallery-grid">
+          <!-- Item 1 -->
+          <div class="gallery-item item-tall reveal-el">
+            <div class="gallery-img-container">
+              <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop" alt="Travertine Monolith Table" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-overlay-num">01</span>
+                <h3 class="gallery-overlay-title">Travertine Columns</h3>
+                <span class="gallery-overlay-link">EXPLORE DETAILS</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Item 2 -->
+          <div class="gallery-item item-wide reveal-el delay-1">
+            <div class="gallery-img-container">
+              <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=800&auto=format&fit=crop" alt="Sculptural Light Shafts" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-overlay-num">02</span>
+                <h3 class="gallery-overlay-title">Light Intersections</h3>
+                <span class="gallery-overlay-link">EXPLORE DETAILS</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Item 3 -->
+          <div class="gallery-item reveal-el delay-2">
+            <div class="gallery-img-container">
+              <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=800&auto=format&fit=crop" alt="Concrete Lounge Plaster" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-overlay-num">03</span>
+                <h3 class="gallery-overlay-title">Raw Plaster Lounge</h3>
+                <span class="gallery-overlay-link">EXPLORE DETAILS</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Item 4 -->
+          <div class="gallery-item reveal-el delay-3">
+            <div class="gallery-img-container">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=800&auto=format&fit=crop" alt="Oak Sculptural Chairs" class="gallery-img">
+              <div class="gallery-overlay">
+                <span class="gallery-overlay-num">04</span>
+                <h3 class="gallery-overlay-title">Oak Sculptures</h3>
+                <span class="gallery-overlay-link">EXPLORE DETAILS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Signature Objects (Tilt Cards) -->
+    <section class="scroll-section collection-section" id="collection">
+      <div class="collection-container">
+        <div class="collection-header">
+          <span class="section-label">04 / ATELIER ACQUISITIONS</span>
+          <h2 class="collection-title">Signature Objects</h2>
+        </div>
+        
+        <div class="products-grid">
+          <!-- Card 1 -->
+          <div class="product-card reveal-el" data-tilt data-tilt-max="12" data-tilt-glare data-tilt-max-glare="0.25">
+            <span class="product-tag">ATELIER ORIGINALS</span>
+            <div class="product-visual">
+              <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?q=80&w=600&auto=format&fit=crop" alt="Aurelia Lounge Walnut Boucle" class="product-img">
+            </div>
+            <div class="product-meta">
+              <h3 class="product-title">Aurelia Lounge</h3>
+              <span class="product-price">$4,250</span>
+            </div>
+          </div>
+          
+          <!-- Card 2 -->
+          <div class="product-card reveal-el delay-1" data-tilt data-tilt-max="12" data-tilt-glare data-tilt-max-glare="0.25">
+            <span class="product-tag">BRASSWORKS</span>
+            <div class="product-visual">
+              <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?q=80&w=600&auto=format&fit=crop" alt="Sienna Brass Pendant Light" class="product-img">
+            </div>
+            <div class="product-meta">
+              <h3 class="product-title">Sienna Pendant</h3>
+              <span class="product-price">$2,100</span>
+            </div>
+          </div>
+          
+          <!-- Card 3 -->
+          <div class="product-card reveal-el delay-2" data-tilt data-tilt-max="12" data-tilt-glare data-tilt-max-glare="0.25">
+            <span class="product-tag">STONE LAB</span>
+            <div class="product-visual">
+              <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=600&auto=format&fit=crop" alt="Monolith Travertine Column Table" class="product-img">
+            </div>
+            <div class="product-meta">
+              <h3 class="product-title">Monolith Column</h3>
+              <span class="product-price">$3,800</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Process Timeline / SVG self-drawing blueprint -->
+    <section class="scroll-section timeline-section" id="timeline">
+      <div class="timeline-grid">
+        
+        <!-- Left Side: Sticky blueprint wrapper -->
+        <div class="floorplan-container">
+          <svg class="floorplan-svg" id="floorPlanSvg" viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- Master Boundary Border (Thin gold guideline) -->
+            <rect x="15" y="15" width="770" height="470" fill="none" stroke="var(--accent-gold)" stroke-width="0.5" stroke-opacity="0.3" />
+            
+            <!-- OUTER WALL STRUCTURE (Charcoal main outlines) -->
+            <path class="blueprint-line main-wall floorplan-main-wall" d="M 50 50 L 750 50 L 750 450 L 50 450 Z" />
+            
+            <!-- INNER PARTITIONS (Medium weights) -->
+            <path class="blueprint-line inner-wall floorplan-inner-wall" d="M 300 50 L 300 280 M 300 360 L 300 450" />
+            <path class="blueprint-line inner-wall floorplan-inner-wall" d="M 300 240 L 550 240 M 620 240 L 750 240" />
+            <path class="blueprint-line inner-wall floorplan-inner-wall" d="M 550 50 L 550 180" />
+            
+            <!-- DOORWAY ARCS & DOOR BLADES (Satin gold details) -->
+            <path class="blueprint-line door-arc floorplan-doors" d="M 300 280 A 80 80 0 0 1 380 360" />
+            <line class="blueprint-line door-flat floorplan-doors" x1="300" y1="280" x2="380" y2="280" />
+            
+            <path class="blueprint-line door-arc floorplan-doors" d="M 550 240 A 70 70 0 0 0 620 170" />
+            <line class="blueprint-line door-flat floorplan-doors" x1="550" y1="240" x2="550" y2="170" />
+            
+            <!-- ANNOTATION MEASUREMENT BRACKETS (Light Gold) -->
+            <path class="blueprint-line dimension-line" d="M 45 35 L 45 25 M 755 35 L 755 25 M 50 30 L 750 30" />
+            <path class="blueprint-line dimension-line" d="M 35 45 L 25 45 M 35 455 L 25 455 M 30 50 L 30 450" />
+            
+            <!-- Blueprint room typography labels -->
+            <text x="175" y="250" class="blueprint-label">01 / ATELIER</text>
+            <text x="525" y="140" class="blueprint-label">02 / LOUNGE</text>
+            <text x="525" y="360" class="blueprint-label">03 / COURTYARD</text>
+            
+            <text x="400" y="24" class="blueprint-label" style="font-size: 0.55rem; opacity: 0.6;">DIMS: 15.00m x 8.00m</text>
+          </svg>
+        </div>
+        
+        <!-- Right Side: Textual steps scrubbed -->
+        <div class="timeline-content-wrapper">
+          
+          <!-- Step 1 -->
+          <div class="timeline-step step-1 active">
+            <span class="step-num">01 / CONCEPTUAL OUTLINES</span>
+            <h3 class="step-title">Pure Volumes</h3>
+            <p class="step-desc">The process begins with drawing strict conceptual geometry. We lay down initial outer boundaries to isolate the internal space from spatial noise, focusing entirely on structural volume balance.</p>
+          </div>
+          
+          <!-- Step 2 -->
+          <div class="timeline-step step-2">
+            <span class="step-num">02 / CORE PARTITIONS</span>
+            <h3 class="step-title">Inner Harbors</h3>
+            <p class="step-desc">Inner monolithic partitions are placed to dictate the natural flow of human pathing. Rooms are scaled to generate natural light shadows and frame sight corridors at standard eye heights.</p>
+          </div>
+          
+          <!-- Step 3 -->
+          <div class="timeline-step step-3">
+            <span class="step-num">03 / ROTATIONAL COMMERCE</span>
+            <h3 class="step-title">Tactile Portals</h3>
+            <p class="step-desc">We specify custom-designed pivoting doors and floating thresholds. Architectural entry points are treated as physical transitions, changing the sensory balance as visitors step from room to room.</p>
+          </div>
+          
+          <!-- Step 4 -->
+          <div class="timeline-step step-4">
+            <span class="step-num">04 / INTEGRATIVE MEASURES</span>
+            <h3 class="step-title">Silent Details</h3>
+            <p class="step-desc">Bespoke lighting paths, recessed ceiling tracks, and travertine column blocks are mapped to the millimetre. The blueprint is finalized, giving life to our unified digital showroom space.</p>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Client Testimonials -->
+    <section class="scroll-section testimonials-section" id="testimonials">
+      <div class="testimonials-container">
+        <span class="section-label" style="color: var(--accent-gold);">05 / VERIFIED EXPERIENCES</span>
+        
+        <div class="testimonial-slider">
+          <div class="testimonial-wrapper">
+            
+            <!-- Slide 1 -->
+            <div class="testimonial-slide active">
+              <blockquote class="testimonial-quote">"Atelier Vertex didn't just build our digital collection site—they captured our physical brand soul. The smooth spatial movement and 360° tactile courtyard made our global clientele feel they already walked the marble halls of our showroom."</blockquote>
+              <div class="testimonial-author">
+                <span class="author-name">Audrey Laurent</span>
+                <span class="author-title">Creative Director, Maison L'Aura</span>
+              </div>
+            </div>
+            
+            <!-- Slide 2 -->
+            <div class="testimonial-slide">
+              <blockquote class="testimonial-quote">"A triumph in minimal luxury web design. The self-drawing floor plan timeline and coordination coordinate tracking create a tactile interface that is completely elegant and completely absent of generic noise."</blockquote>
+              <div class="testimonial-author">
+                <span class="author-name">Marcus Sterling</span>
+                <span class="author-title">Principal Architect, Sterling & Partners</span>
+              </div>
+            </div>
+            
+            <!-- Slide 3 -->
+            <div class="testimonial-slide">
+              <blockquote class="testimonial-quote">"Restraint is the ultimate sophistication. Our design clients are constantly wowed by the fluid 3D mouse parallax and the silent, luxurious slow-motion video entry. Truly spectacular."</blockquote>
+              <div class="testimonial-author">
+                <span class="author-name">Elena Rostova</span>
+                <span class="author-title">Chief Editor, Architectural Space Digest</span>
+              </div>
+            </div>
+            
+          </div>
+          
+          <!-- Manual slide navigation dots -->
+          <div class="testimonial-dots" id="testimonialDots">
+            <button class="dot-btn active" aria-label="Slide 1"></button>
+            <button class="dot-btn" aria-label="Slide 2"></button>
+            <button class="dot-btn" aria-label="Slide 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 8: Minimal Contact & Atelier Footer -->
+    <section class="scroll-section contact-section" id="contact">
+      <div class="contact-grid">
+        <!-- Left: Branding information -->
+        <div class="contact-info">
+          <span class="section-label">06 / SPATIAL INQUIRIES</span>
+          <h2 class="contact-title">Begin Your Atelier Journey.</h2>
+          <p class="contact-desc">We accept limited bespoke collaborations annually to maintain design integrity. Write to our studio to discuss custom architectural walkthrough design, high-end collection showcases, or interior staging.</p>
+          
+          <div class="studio-meta">
+            <div class="meta-block">
+              <span class="meta-header">ATELIER VERTEX</span>
+              <p>Rue de L'Atelier, 42A<br>75003 Paris, France</p>
+            </div>
+            <div class="meta-block">
+              <span class="meta-header">INQUIRIES</span>
+              <a href="mailto:atelier@vertex.design" class="meta-link">atelier@vertex.design</a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Right: Minimal Inquiry Form -->
+        <div class="contact-form-container">
+          <form class="contact-form" id="contactForm" onsubmit="event.preventDefault(); alert('Inquiry sent to Atelier Vertex.'); this.reset();">
+            <div class="input-group">
+              <input type="text" id="formName" required placeholder=" ">
+              <label for="formName">NAME / IDENTITY</label>
+            </div>
+            
+            <div class="input-group">
+              <input type="email" id="formEmail" required placeholder=" ">
+              <label for="formEmail">EMAIL ADDRESS</label>
+            </div>
+            
+            <div class="input-group">
+              <input type="text" id="formSubject" required placeholder=" ">
+              <label for="formSubject">COLLECTION OF INTEREST</label>
+            </div>
+            
+            <div class="input-group">
+              <textarea id="formMessage" required rows="4" placeholder=" "></textarea>
+              <label for="formMessage">PROJECT SPECS / ESSENCE</label>
+            </div>
+            
+            <button type="submit" class="form-submit-btn">
+              <span class="btn-text">TRANSMIT INQUIRY</span>
+              <span class="btn-bg"></span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Luxury Atelier Footer -->
+      <footer class="atelier-footer">
+        <div class="footer-left">
+          <span>&copy; 2026 ATELIER VERTEX. ALL INTELLECTUAL RESERVES RETAINED.</span>
+        </div>
+        <div class="footer-right">
+          <a href="#" class="footer-link">TERMS</a>
+          <a href="#" class="footer-link">PRIVACY</a>
+          <a href="#" class="footer-link">INSTAGRAM</a>
+          <a href="#" class="footer-link">LINKEDIN</a>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- Project bundle modular scripts (loaded dynamically by Vite) -->
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
