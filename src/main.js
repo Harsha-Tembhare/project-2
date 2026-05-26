@@ -1,15 +1,10 @@
 /* ==========================================================================
-   ATELIER VERTEX — MODULAR INTERACTION ENGINE
+   ATELIER VERTEX — IMMERSIVE 3D SHOWROOM ENGINE
    ========================================================================== */
 
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import VanillaTilt from 'vanilla-tilt';
-
-// Register GreenSock ScrollTrigger plugin natively
-gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener('DOMContentLoaded', () => {
 
@@ -49,163 +44,32 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCursorRing();
     
     // Hover cursor active triggers
-    const hoverElements = document.querySelectorAll('a, button, .product-card, .hotspot-trigger, input, textarea, .dot-btn');
-    hoverElements.forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        document.body.classList.add('hover-active');
+    function setupCursorHoverListeners() {
+      const hoverElements = document.querySelectorAll('a, button, .hotspot-trigger');
+      hoverElements.forEach(el => {
+        el.addEventListener('mouseenter', () => {
+          document.body.classList.add('hover-active');
+        });
+        el.addEventListener('mouseleave', () => {
+          document.body.classList.remove('hover-active');
+        });
       });
-      el.addEventListener('mouseleave', () => {
-        document.body.classList.remove('hover-active');
-      });
-    });
-  }
-
-  /* ==========================================================================
-     2. FLOATING NAVIGATION BAR SCROLL & MOBILE ACCORDION
-     ========================================================================== */
-  const header = document.querySelector('.floating-header');
-  const hamburgerBtn = document.getElementById('hamburgerBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
-  
-  // Compact navigation bar when scrolling
-  const scrollContainer = document.querySelector('.scroll-container');
-  if (scrollContainer) {
-    scrollContainer.addEventListener('scroll', () => {
-      if (scrollContainer.scrollTop > 50) {
-        header.style.padding = '18px 4%';
-        header.style.backgroundColor = 'rgba(250, 249, 246, 0.9)';
-        header.style.backdropFilter = 'blur(12px)';
-        header.style.borderBottom = '1px solid var(--border-color)';
-      } else {
-        header.style.padding = '30px 4%';
-        header.style.backgroundColor = 'transparent';
-        header.style.backdropFilter = 'none';
-        header.style.borderBottom = 'none';
-      }
-    });
-  }
-
-  // Hamburger Toggle
-  if (hamburgerBtn && mobileMenu) {
-    hamburgerBtn.addEventListener('click', () => {
-      hamburgerBtn.classList.toggle('is-active');
-      mobileMenu.classList.toggle('is-active');
-    });
-    
-    mobileLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        hamburgerBtn.classList.remove('is-active');
-        mobileMenu.classList.remove('is-active');
-      });
-    });
-  }
-
-  /* ==========================================================================
-     3. 3D HERO MOUSE TILT & SCROLL PERSPECTIVE FOLDING
-     ========================================================================== */
-  const heroSection = document.getElementById('hero');
-  const heroVisualCont = document.getElementById('heroVisualFullscreen');
-  
-  if (heroSection && heroVisualCont && window.innerWidth > 1024) {
-    heroSection.addEventListener('mousemove', (e) => {
-      const width = window.innerWidth;
-      const height = window.innerHeight;
-      
-      // Coordinates normalized: -0.5 to 0.5
-      const normX = (e.clientX / width) - 0.5;
-      const normY = (e.clientY / height) - 0.5;
-      
-      const rotateY = normX * 16;  // Tilt range
-      const rotateX = -normY * 16;
-      
-      gsap.to(heroVisualCont, {
-        rotateX: rotateX,
-        rotateY: rotateY,
-        duration: 0.8,
-        ease: "power2.out",
-        overwrite: "auto"
-      });
-    });
-    
-    heroSection.addEventListener('mouseleave', () => {
-      gsap.to(heroVisualCont, {
-        rotateX: 0,
-        rotateY: 0,
-        duration: 1.2,
-        ease: "power2.out",
-        overwrite: "auto"
-      });
-    });
-  }
-
-  // GSAP 3D Scroll Folding - pivots backward on scroll down
-  if (heroVisualCont) {
-    gsap.to(heroVisualCont, {
-      rotateX: -32,
-      scale: 0.85,
-      opacity: 0,
-      z: -280,
-      ease: "none",
-      scrollTrigger: {
-        trigger: ".hero-section",
-        start: "top top",
-        end: "bottom top",
-        scrub: true
-      }
-    });
-  }
-
-  gsap.to(".hero-panel-container", {
-    yPercent: -15,
-    opacity: 0,
-    ease: "none",
-    scrollTrigger: {
-      trigger: ".hero-section",
-      start: "top top",
-      end: "bottom top",
-      scrub: true
     }
-  });
+    setTimeout(setupCursorHoverListeners, 200);
+  }
 
   /* ==========================================================================
-     4. INTERSECTION OBSERVER FOR FADE-IN REVEALS
-     ========================================================================== */
-  const revealOptions = {
-    threshold: 0.12,
-    rootMargin: "0px 0px -60px 0px"
-  };
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        
-        // Custom scale trigger on Philosophy visual
-        if (entry.target.classList.contains('philosophy-section')) {
-          const philosophyImg = entry.target.querySelector('.philosophy-img');
-          if (philosophyImg) philosophyImg.style.transform = 'scale(1)';
-          
-          const mask = entry.target.querySelector('.philosophy-img-mask');
-          if (mask) mask.style.clipPath = 'polygon(0 0, 100% 0, 100% 100%, 0 100%)';
-        }
-        
-        observer.unobserve(entry.target);
-      }
-    });
-  }, revealOptions);
-
-  document.querySelectorAll('.reveal-el, .reveal-left, .reveal-right, .philosophy-section').forEach(el => {
-    revealObserver.observe(el);
-  });
-
-  /* ==========================================================================
-     5. THREE.JS IMMERSIVE 360° VIRTUAL SHOWROOM TOUR
+     2. THREE.JS IMMERSIVE 360° VIRTUAL SHOWROOM TOUR
      ========================================================================== */
   const canvas3D = document.getElementById('showroom3dCanvas');
   
   if (canvas3D) {
     let scene3D, camera3D, renderer3D, controls3D;
+    
+    // Smooth Walk Parameters (FOV scroll-to-walk transition)
+    let targetFov = 75;
+    const minFov = 35;
+    const maxFov = 90;
     
     function init3DShowroom() {
       // Scene
@@ -226,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
       
       // 3D Sphere Geometry mapped inside
       const geometry = new THREE.SphereGeometry(500, 60, 40);
-      geometry.scale(-1, 1, 1); // Invert geometry faces
+      geometry.scale(-1, 1, 1); // Invert geometry faces so texture maps internally
       
       // Texture loading with CORS configuration
       const textureLoader = new THREE.TextureLoader();
@@ -235,6 +99,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // Load modern luxury stone courtyard equirectangular panorama
       const texture = textureLoader.load('https://threejs.org/examples/textures/2294472375_24a3b8ef46_o.jpg', () => {
         renderer3D.render(scene3D, camera3D);
+        
+        // Trigger self-drawing blueprint lines once panorama is fully ready
+        animateViewfinderBlueprint();
       });
       texture.minFilter = THREE.LinearFilter;
       
@@ -247,45 +114,33 @@ document.addEventListener('DOMContentLoaded', () => {
       controls3D = new OrbitControls(camera3D, renderer3D.domElement);
       controls3D.enableDamping = true;
       controls3D.dampingFactor = 0.05;
-      controls3D.enableZoom = false; // Bypassed for custom scroll walking
-      controls3D.rotateSpeed = -0.25; // Drag direction look-around alignment
+      controls3D.enableZoom = false; // Zoom is handled via custom scroll walkthrough below
+      controls3D.rotateSpeed = -0.25; // Invert drag mapping for look-around alignment
       
-      // GSAP ScrollTrigger Depth Walk (Moves camera zoom forward on scroll down, backward on scroll up)
-      gsap.fromTo(camera3D,
-        { fov: 85 },
-        {
-          fov: 42,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#showroom-3d",
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.5,
-            onUpdate: () => {
-              camera3D.updateProjectionMatrix();
-            }
-          }
-        }
-      );
+      // Direct wheel mapping to rotate camera horizontally ("move on side")
+      window.addEventListener('wheel', (e) => {
+        // Horizontal rotation: rotate camera position around Y-axis (0, 1, 0)
+        // deltaY scrolls side-to-side
+        const rotationAngle = e.deltaY * 0.0018;
+        camera3D.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), rotationAngle);
+      }, { passive: true });
+      
+      // Viewfinder self-drawing overlay HUD lines animation on ready
+      function animateViewfinderBlueprint() {
+        const tourLines = document.querySelectorAll('.tour-blueprint-line');
+        tourLines.forEach(line => {
+          const length = line.getTotalLength();
+          line.style.strokeDasharray = length;
+          line.style.strokeDashoffset = length;
+        });
 
-      // Viewfinder self-drawing overlay HUD lines on scroll
-      const tourLines = document.querySelectorAll('.tour-blueprint-line');
-      tourLines.forEach(line => {
-        const length = line.getTotalLength();
-        line.style.strokeDasharray = length;
-        line.style.strokeDashoffset = length;
-      });
-
-      gsap.to(".tour-blueprint-line", {
-        strokeDashoffset: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#showroom-3d",
-          start: "top bottom",
-          end: "bottom top",
-          scrub: 0.8
-        }
-      });
+        gsap.to(".tour-blueprint-line", {
+          strokeDashoffset: 0,
+          duration: 2.2,
+          ease: "power2.out",
+          stagger: 0.1
+        });
+      }
 
       // Spatial 3D coordinates vectors for interactive hotspots
       const hotspots = [
@@ -306,12 +161,15 @@ document.addEventListener('DOMContentLoaded', () => {
       // Custom trailing hover cursor inside WebGL canvas
       hotspots.forEach(hotspot => {
         if (hotspot.element) {
-          hotspot.element.addEventListener('mouseenter', () => {
-            document.body.classList.add('hover-active');
-          });
-          hotspot.element.addEventListener('mouseleave', () => {
-            document.body.classList.remove('hover-active');
-          });
+          const trigger = hotspot.element.querySelector('.hotspot-trigger');
+          if (trigger) {
+            trigger.addEventListener('mouseenter', () => {
+              document.body.classList.add('hover-active');
+            });
+            trigger.addEventListener('mouseleave', () => {
+              document.body.classList.remove('hover-active');
+            });
+          }
         }
       });
       
@@ -358,118 +216,5 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Initialize WebGL scene after assets load
     setTimeout(init3DShowroom, 100);
-  }
-
-  /* ==========================================================================
-     6. PRODUCT CARDS PARALLAX (VANILLA TILT.JS)
-     ========================================================================== */
-  const productCards = document.querySelectorAll('.product-card');
-  if (productCards.length > 0) {
-    VanillaTilt.init(Array.from(productCards), {
-      max: 12,
-      speed: 400,
-      glare: true,
-      "max-glare": 0.25,
-      scale: 1.02
-    });
-  }
-
-  /* ==========================================================================
-     7. PROCESS TIMELINE & SELF-DRAWING BLUEPRINT
-     ========================================================================== */
-  const floorPlanSvg = document.getElementById('floorPlanSvg');
-  
-  if (floorPlanSvg && window.innerWidth > 1024) {
-    // Dynamic initialization of blueprint vector stroke dash arrays
-    const blueprintLines = floorPlanSvg.querySelectorAll('.blueprint-line');
-    blueprintLines.forEach(line => {
-      const length = line.getTotalLength();
-      line.style.strokeDasharray = length;
-      line.style.strokeDashoffset = length;
-    });
-
-    // Pinned scroll timeline linked to SVG outline drawing
-    const timelineGSAP = gsap.timeline({
-      scrollTrigger: {
-        trigger: "#timeline",
-        start: "top top",
-        end: "+=2800",
-        pin: true,
-        scrub: 1.2,
-        anticipatePin: 1
-      }
-    });
-
-    // Step-by-Step process sequence mapping drawing paths
-    timelineGSAP
-      // Step 1 -> Step 2
-      .to(".step-1", { opacity: 0, y: -40, duration: 1.5 })
-      .fromTo(".step-2", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.5 }, "<")
-      .to(".floorplan-main-wall", { strokeDashoffset: 0, duration: 2.5 }, "<")
-      
-      // Step 2 -> Step 3
-      .to(".step-2", { opacity: 0, y: -40, duration: 1.5 })
-      .fromTo(".step-3", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.5 }, "<")
-      .to(".floorplan-inner-wall", { strokeDashoffset: 0, duration: 2.5 }, "<")
-      
-      // Step 3 -> Step 4
-      .to(".step-3", { opacity: 0, y: -40, duration: 1.5 })
-      .fromTo(".step-4", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.5 }, "<")
-      .to(".floorplan-doors", { strokeDashoffset: 0, duration: 2.5 }, "<")
-      .to(".dimension-line", { strokeDashoffset: 0, duration: 1.5 }, "<")
-      .to(".blueprint-label", { opacity: 1, stagger: 0.25, duration: 1.2 }, "-=1");
-  } else if (floorPlanSvg) {
-    // Mobile fallback: draw the lines instantly since snaps are static
-    const blueprintLines = floorPlanSvg.querySelectorAll('.blueprint-line');
-    blueprintLines.forEach(line => {
-      line.style.strokeDashoffset = 0;
-    });
-    const labels = floorPlanSvg.querySelectorAll('.blueprint-label');
-    labels.forEach(label => {
-      label.style.opacity = 1;
-    });
-  }
-
-  /* ==========================================================================
-     8. CLIENT TESTIMONIALS SLIDER CAROUSEL
-     ========================================================================== */
-  const testimonialSlides = document.querySelectorAll('.testimonial-slide');
-  const dotBtns = document.querySelectorAll('.dot-btn');
-  
-  if (testimonialSlides.length > 0 && dotBtns.length > 0) {
-    let currentSlide = 0;
-    let autoRotateTimer;
-    
-    function showSlide(index) {
-      testimonialSlides.forEach(slide => slide.classList.remove('active'));
-      dotBtns.forEach(dot => dot.classList.remove('active'));
-      
-      testimonialSlides[index].classList.add('active');
-      dotBtns[index].classList.add('active');
-      currentSlide = index;
-    }
-    
-    function nextSlide() {
-      let nextIndex = (currentSlide + 1) % testimonialSlides.length;
-      showSlide(nextIndex);
-    }
-    
-    function startTimer() {
-      autoRotateTimer = setInterval(nextSlide, 7000); // 7 seconds slide intervals
-    }
-    
-    function resetTimer() {
-      clearInterval(autoRotateTimer);
-      startTimer();
-    }
-    
-    dotBtns.forEach((dot, index) => {
-      dot.addEventListener('click', () => {
-        showSlide(index);
-        resetTimer();
-      });
-    });
-    
-    startTimer();
   }
 });

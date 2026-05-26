@@ -1,22 +1,29 @@
 /* ==========================================================================
-   ATELIER VERTEX — ULTIMATE DARK LUXURY DESIGN SYSTEM
+   ATELIER VERTEX — ULTIMATE LUXURY EDITORIAL DESIGN SYSTEM
    ========================================================================== */
 
 /* 1. CORE DESIGN VARIABLES & TOKENS */
 :root {
-  --bg-obsidian:  #070707;  /* Intimate pure dark luxury base */
-  --bg-slate:     #0F0F0F;  /* Deep slate architectural canvas panels */
-  --bg-panel:     rgba(18, 18, 18, 0.72);
-  --charcoal:     #E5E5E5;  /* High-contrast off-white for body type */
-  --soft-black:   #020202;  /* Intimate black for canvas backdrops */
-  --accent-gold:  #D4AF37;  /* Metallic polished gold accent */
-  --gold-glow:    rgba(212, 175, 55, 0.18);
-  --border-color: rgba(212, 175, 55, 0.12); /* Delicate gold guideline borders */
-  --border-dark:  rgba(250, 249, 246, 0.08);
+  --bg-obsidian:  #ECE8E1;  /* Architectural warm linen/beige background */
+  --bg-slate:     #FAF9F6;  /* Pure plaster cream for highlight panels */
+  --bg-panel:     rgba(250, 249, 246, 0.82);
+  --charcoal:     #1E1E1C;  /* Deep restrained warm charcoal for typography & lines */
+  --charcoal-soft: rgba(30, 30, 28, 0.82);
+  --charcoal-muted: rgba(30, 30, 28, 0.6);
+  --charcoal-light: rgba(30, 30, 28, 0.08);
+  --soft-black:   #E4DFD5;  /* Deep warm beige/taupe fallback backdrop */
+  --accent-gold:  #8C7355;  /* Extremely restrained raw brass / dark gold */
+  --gold-glow:    rgba(140, 115, 85, 0.05);
+  --border-color: rgba(30, 30, 28, 0.08); /* Sophisticated ultra-thin charcoal lines */
+  --border-dark:  rgba(30, 30, 28, 0.04);
   
   --font-serif:   'Playfair Display', Georgia, serif;
   --font-sans:    'Outfit', Helvetica, sans-serif;
   --cursor-size:  30px;
+  
+  --bg-beige:      #ECE8E1;
+  --bg-cream:      #FAF9F6;
+  --bg-off-white:  #FAF9F6;
 }
 
 /* 2. BASE RESET & DEFAULTS */
@@ -28,21 +35,17 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-snap-type: y mandatory;
+html, body {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden; /* Lock the layout and disable standard page scrollbars */
   background-color: var(--bg-obsidian);
   color: var(--charcoal);
   font-family: var(--font-sans);
   font-weight: 300;
   line-height: 1.6;
-  overflow-x: hidden;
-}
-
-body {
-  overflow-x: hidden;
-  position: relative;
-  background-color: var(--bg-obsidian);
 }
 
 /* Hide standard cursor on desktop only to support the physics LERP trailing dot */
@@ -60,7 +63,7 @@ h1, h2, h3, h4, .brand-logo, .step-num, .testimonial-quote {
   font-family: var(--font-serif);
   font-weight: 400;
   letter-spacing: 0.02em;
-  color: #FAF9F6;
+  color: var(--charcoal);
 }
 
 a {
@@ -89,7 +92,7 @@ a {
 .custom-cursor-ring {
   width: var(--cursor-size);
   height: var(--cursor-size);
-  border: 1px solid rgba(212, 175, 55, 0.3);
+  border: 1px solid rgba(30, 30, 28, 0.3);
   border-radius: 50%;
   position: fixed;
   top: 0;
@@ -115,47 +118,36 @@ a {
 body.hover-active .custom-cursor-ring {
   width: 60px;
   height: 60px;
-  background-color: rgba(212, 175, 55, 0.12);
-  border-color: var(--accent-gold);
+  background-color: rgba(30, 30, 28, 0.05);
+  border-color: var(--charcoal);
 }
 
 body.hover-active .custom-cursor-dot {
-  background-color: #FAF9F6;
+  background-color: var(--bg-cream);
 }
 
-/* 4. SCROLL SNAP CONTAINER & SECTIONS */
-.scroll-container {
-  height: 100vh;
-  overflow-y: scroll;
-  scroll-snap-type: y mandatory;
-  scroll-behavior: smooth;
+/* 4. IMMERSIVE SHOWROOM WRAPPER */
+.showroom-wrapper {
   width: 100%;
-}
-
-.scroll-section {
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
   height: 100vh;
-  width: 100%;
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background-color: var(--bg-obsidian);
 }
 
-/* Disable scroll-snap on mobile/tablet for accessibility and custom timeline reading */
-@media (max-width: 1024px) {
-  html, .scroll-container {
-    scroll-snap-type: none;
-    height: auto;
-    overflow-y: visible;
-  }
-  .scroll-section {
-    height: auto;
-    min-height: 100vh;
-    padding: 100px 0;
-    scroll-snap-align: none;
+.nav-subtitle {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--charcoal-soft);
+  border-left: 1px solid var(--border-color);
+  padding-left: 20px;
+}
+
+@media (max-width: 768px) {
+  .nav-subtitle {
+    display: none;
   }
 }
 
@@ -188,8 +180,7 @@ body.hover-active .custom-cursor-dot {
   font-size: 1.3rem;
   letter-spacing: 0.22em;
   font-weight: 600;
-  color: #FAF9F6;
-  text-shadow: 0 0 10px rgba(0,0,0,0.5);
+  color: var(--charcoal);
 }
 
 .nav-links {
@@ -204,7 +195,7 @@ body.hover-active .custom-cursor-dot {
   text-transform: uppercase;
   position: relative;
   padding: 5px 0;
-  color: rgba(250, 249, 246, 0.8);
+  color: var(--charcoal-soft);
 }
 
 /* Under-line hover animations */
@@ -215,12 +206,12 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 0;
   height: 1px;
-  background-color: var(--accent-gold);
+  background-color: var(--charcoal);
   transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .nav-links a:hover {
-  color: var(--accent-gold);
+  color: var(--charcoal);
 }
 
 .nav-links a:hover::after {
@@ -242,7 +233,7 @@ body.hover-active .custom-cursor-dot {
 .hamburger-line {
   width: 100%;
   height: 1px;
-  background-color: #FAF9F6;
+  background-color: var(--charcoal);
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
               opacity 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
               background-color 0.4s ease;
@@ -258,7 +249,7 @@ body.hover-active .custom-cursor-dot {
   }
   .floating-header {
     padding: 20px 6%;
-    background-color: rgba(7, 7, 7, 0.88);
+    background-color: rgba(250, 249, 246, 0.88);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
   }
@@ -286,7 +277,7 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 100%;
   height: 100vh;
-  background-color: var(--soft-black);
+  background-color: var(--bg-slate);
   z-index: 1050;
   display: flex;
   align-items: center;
@@ -315,7 +306,7 @@ body.hover-active .custom-cursor-dot {
 .mobile-nav-links a {
   font-family: var(--font-serif);
   font-size: 2.2rem;
-  color: var(--bg-off-white);
+  color: var(--charcoal);
   letter-spacing: 0.05em;
   opacity: 0;
   transform: translateY(20px);
@@ -344,8 +335,8 @@ body.hover-active .custom-cursor-dot {
 
 /* 6. FULLSCREEN 3D MOVING HERO SECTION */
 .hero-section {
-  background-color: var(--soft-black);
-  color: var(--bg-off-white);
+  background-color: var(--bg-obsidian);
+  color: var(--charcoal);
   perspective: 1500px;
   transform-style: preserve-3d;
 }
@@ -382,7 +373,7 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 100%;
   height: 100%;
-  background: radial-gradient(circle, rgba(7, 7, 7, 0.15) 0%, rgba(7, 7, 7, 0.85) 100%);
+  background: radial-gradient(circle, rgba(236, 232, 225, 0.15) 0%, rgba(236, 232, 225, 0.75) 100%);
   z-index: 1;
 }
 
@@ -397,7 +388,7 @@ body.hover-active .custom-cursor-dot {
   font-weight: 600;
   letter-spacing: -0.03em;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(212, 175, 55, 0.05);
+  -webkit-text-stroke: 1px rgba(30, 30, 28, 0.05);
   pointer-events: none;
   z-index: 1;
   text-align: center;
@@ -416,7 +407,7 @@ body.hover-active .custom-cursor-dot {
 }
 
 .hero-panel {
-  background: rgba(10, 10, 10, 0.48);
+  background: rgba(250, 249, 246, 0.85);
   backdrop-filter: blur(25px) saturate(140%);
   -webkit-backdrop-filter: blur(25px) saturate(140%);
   border: 1px solid var(--border-color);
@@ -427,7 +418,7 @@ body.hover-active .custom-cursor-dot {
   transform: translateZ(100px);
   text-align: center;
   border-radius: 0px;
-  box-shadow: 0 40px 100px -30px rgba(0,0,0,0.8);
+  box-shadow: 0 40px 100px -30px rgba(30,30,28,0.12);
 }
 
 /* Centralized CTA button alignment */
@@ -480,8 +471,7 @@ body.hover-active .custom-cursor-dot {
   margin-bottom: 25px;
   font-weight: 300;
   font-family: var(--font-serif);
-  color: #FAF9F6;
-  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  color: var(--charcoal);
 }
 
 .hero-title em {
@@ -495,7 +485,7 @@ body.hover-active .custom-cursor-dot {
   font-size: 0.88rem;
   letter-spacing: 0.06em;
   line-height: 1.8;
-  color: rgba(250, 249, 246, 0.75);
+  color: var(--charcoal-soft);
   margin-bottom: 40px;
 }
 
@@ -509,21 +499,21 @@ body.hover-active .custom-cursor-dot {
 .hero-primary-btn {
   height: 52px;
   padding: 0 35px;
-  border: 1px solid var(--accent-gold);
+  border: 1px solid var(--charcoal);
   background: none;
   position: relative;
   overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 20px var(--gold-glow);
+  box-shadow: 0 10px 30px rgba(30, 30, 28, 0.04);
 }
 
 .hero-primary-btn .btn-text {
   font-size: 0.68rem;
   letter-spacing: 0.25em;
   font-weight: 600;
-  color: var(--bg-off-white);
+  color: var(--charcoal);
   z-index: 2;
   transition: color 0.4s ease;
 }
@@ -534,7 +524,7 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--accent-gold);
+  background-color: var(--charcoal);
   transform: scaleY(0);
   transform-origin: bottom;
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
@@ -546,7 +536,7 @@ body.hover-active .custom-cursor-dot {
 }
 
 .hero-primary-btn:hover .btn-text {
-  color: var(--soft-black);
+  color: var(--bg-cream);
 }
 
 .hero-secondary-link {
@@ -556,7 +546,7 @@ body.hover-active .custom-cursor-dot {
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   font-weight: 600;
-  color: var(--accent-gold);
+  color: var(--charcoal-soft);
   text-transform: uppercase;
   position: relative;
   padding: 5px 0;
@@ -569,7 +559,7 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 0;
   height: 1px;
-  background-color: var(--accent-gold);
+  background-color: var(--charcoal-soft);
   transition: width 0.4s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -600,7 +590,7 @@ body.hover-active .custom-cursor-dot {
 .scroll-line-container {
   height: 80px;
   width: 1px;
-  background-color: rgba(250, 249, 246, 0.15);
+  background-color: rgba(30, 30, 28, 0.15);
   position: relative;
   overflow: hidden;
 }
@@ -611,7 +601,7 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 100%;
   height: 30px;
-  background-color: var(--accent-gold);
+  background-color: var(--charcoal);
   animation: drawScrollLine 2.5s infinite ease-in-out;
 }
 
@@ -627,8 +617,7 @@ body.hover-active .custom-cursor-dot {
   font-weight: 600;
   writing-mode: vertical-rl;
   text-transform: uppercase;
-  opacity: 0.6;
-  color: var(--bg-off-white);
+  color: var(--charcoal-muted);
 }
 
 @media (max-width: 1024px) {
@@ -824,7 +813,7 @@ body.hover-active .custom-cursor-dot {
   left: 4%;
   z-index: 10;
   pointer-events: none;
-  color: var(--bg-off-white);
+  color: var(--charcoal);
   max-width: 420px;
 }
 
@@ -832,13 +821,12 @@ body.hover-active .custom-cursor-dot {
   font-size: clamp(2rem, 3.5vw, 3.2rem);
   margin-bottom: 15px;
   line-height: 1.2;
-  text-shadow: 0 10px 30px rgba(0,0,0,0.8);
 }
 
 .showroom-3d-desc {
   font-size: 0.85rem;
   letter-spacing: 0.05em;
-  color: rgba(250, 249, 246, 0.7);
+  color: var(--charcoal-soft);
   line-height: 1.7;
 }
 
@@ -850,11 +838,11 @@ body.hover-active .custom-cursor-dot {
   z-index: 10;
   pointer-events: none;
   text-align: center;
-  color: var(--bg-off-white);
+  color: var(--charcoal-soft);
   letter-spacing: 0.2em;
   font-size: 0.65rem;
   font-weight: 500;
-  opacity: 0.8;
+  opacity: 0.9;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -864,7 +852,7 @@ body.hover-active .custom-cursor-dot {
 .mouse-icon {
   width: 18px;
   height: 28px;
-  border: 1px solid rgba(250, 249, 246, 0.4);
+  border: 1px solid rgba(30, 30, 28, 0.4);
   border-radius: 12px;
   position: relative;
 }
@@ -938,16 +926,16 @@ body.hover-active .custom-cursor-dot {
   left: 50%;
   transform: translateX(-50%) translateY(10px);
   width: 280px;
-  background-color: rgba(7, 7, 7, 0.82);
+  background-color: rgba(250, 249, 246, 0.96);
   backdrop-filter: blur(15px) saturate(140%);
   border: 1px solid var(--border-color);
   padding: 22px;
-  color: var(--bg-off-white);
+  color: var(--charcoal);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
               transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+  box-shadow: 0 20px 50px rgba(30, 30, 28, 0.12);
 }
 
 .hotspot-card::after {
@@ -958,13 +946,13 @@ body.hover-active .custom-cursor-dot {
   transform: translateX(-50%);
   border-width: 6px;
   border-style: solid;
-  border-color: rgba(7, 7, 7, 0.82) transparent transparent transparent;
+  border-color: rgba(250, 249, 246, 0.96) transparent transparent transparent;
 }
 
 /* Hotspot Hover interactions */
 .hotspot-trigger:hover .hotspot-dot {
   transform: scale(1.8);
-  background-color: #FAF9F6;
+  background-color: var(--charcoal);
 }
 
 .hotspot-projected:hover .hotspot-card {
@@ -989,7 +977,7 @@ body.hover-active .custom-cursor-dot {
 .hotspot-card-desc {
   font-size: 0.75rem;
   line-height: 1.6;
-  color: rgba(250, 249, 246, 0.7);
+  color: var(--charcoal-soft);
   margin-bottom: 12px;
 }
 
@@ -997,7 +985,7 @@ body.hover-active .custom-cursor-dot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid rgba(250, 249, 246, 0.08);
+  border-top: 1px solid var(--border-color);
   padding-top: 12px;
 }
 
@@ -1034,7 +1022,7 @@ body.hover-active .custom-cursor-dot {
 .gallery-item {
   position: relative;
   overflow: hidden;
-  border: 1px solid rgba(250, 249, 246, 0.06);
+  border: 1px solid var(--border-color);
 }
 
 /* Asymmetrical column grids definitions */
@@ -1062,7 +1050,7 @@ body.hover-active .custom-cursor-dot {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(85%) contrast(105%) brightness(90%);
+  filter: saturate(85%) contrast(105%) brightness(95%);
   transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -1073,13 +1061,13 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(7, 7, 7, 0.72);
+  background-color: rgba(250, 249, 246, 0.88);
   backdrop-filter: blur(8px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   padding: 40px;
-  color: var(--bg-off-white);
+  color: var(--charcoal);
   opacity: 0;
   transition: opacity 0.6s cubic-bezier(0.25, 1, 0.5, 1);
   border: 1px solid var(--border-color);
@@ -1166,8 +1154,8 @@ body.hover-active .custom-cursor-dot {
 }
 
 .product-card {
-  background-color: rgba(10, 10, 10, 0.4);
-  border: 1px solid rgba(250, 249, 246, 0.05);
+  background-color: var(--bg-cream);
+  border: 1px solid var(--border-color);
   padding: 40px;
   display: flex;
   flex-direction: column;
@@ -1178,9 +1166,9 @@ body.hover-active .custom-cursor-dot {
 }
 
 .product-card:hover {
-  background-color: rgba(15, 15, 15, 0.8);
-  border-color: rgba(212, 175, 55, 0.35);
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.05);
+  background-color: var(--bg-cream);
+  border-color: var(--charcoal);
+  box-shadow: 0 30px 60px -20px rgba(30, 30, 28, 0.12);
 }
 
 .product-tag {
@@ -1217,14 +1205,14 @@ body.hover-active .custom-cursor-dot {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  border-top: 1px solid rgba(250, 249, 246, 0.06);
+  border-top: 1px solid var(--border-color);
   padding-top: 25px;
   transform: translateZ(40px);
 }
 
 .product-title {
   font-size: 1.4rem;
-  color: #FAF9F6;
+  color: var(--charcoal);
 }
 
 .product-price {
@@ -1273,23 +1261,23 @@ body.hover-active .custom-cursor-dot {
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(250, 249, 246, 0.05);
-  background-color: rgba(7, 7, 7, 0.85);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-cream);
   padding: 30px;
   position: relative;
   /* Subtly glowing CAD radar grid lines */
   background-image: 
-    linear-gradient(rgba(212, 175, 55, 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(212, 175, 55, 0.02) 1px, transparent 1px);
+    linear-gradient(rgba(30, 30, 28, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 30, 28, 0.03) 1px, transparent 1px);
   background-size: 25px 25px;
-  box-shadow: inset 0 0 50px rgba(0,0,0,0.9);
+  box-shadow: inset 0 0 30px rgba(30,30,28,0.02);
 }
 
 .floorplan-svg {
   width: 100%;
   height: 100%;
   max-height: 480px;
-  filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.25));
+  filter: drop-shadow(0 0 2px rgba(30, 30, 28, 0.04));
 }
 
 .blueprint-line {
@@ -1300,14 +1288,14 @@ body.hover-active .custom-cursor-dot {
 }
 
 .main-wall {
-  stroke: var(--accent-gold);
+  stroke: var(--charcoal);
   stroke-width: 2.2px;
 }
 
 .inner-wall {
-  stroke: #FAF9F6;
-  stroke-width: 1.2px;
-  stroke-opacity: 0.75;
+  stroke: var(--charcoal);
+  stroke-width: 1.1px;
+  stroke-opacity: 0.7;
 }
 
 .door-arc {
@@ -1324,13 +1312,13 @@ body.hover-active .custom-cursor-dot {
 .dimension-line {
   stroke: var(--accent-gold);
   stroke-width: 0.8px;
-  stroke-opacity: 0.4;
+  stroke-opacity: 0.45;
 }
 
 .blueprint-label {
   font-family: var(--font-serif);
   font-size: 0.75rem;
-  fill: var(--accent-gold);
+  fill: var(--charcoal-soft);
   letter-spacing: 0.15em;
   font-weight: 500;
   opacity: 0;
@@ -1343,7 +1331,7 @@ body.hover-active .custom-cursor-dot {
   height: 60vh;
   display: flex;
   align-items: center;
-  border-left: 1px solid rgba(250, 249, 246, 0.06);
+  border-left: 1px solid var(--border-color);
   padding-left: 45px;
 }
 
@@ -1418,7 +1406,7 @@ body.hover-active .custom-cursor-dot {
 
 /* 12. TESTIMONIALS SLIDER SECTION */
 .testimonials-section {
-  background-color: var(--bg-slate);
+  background-color: var(--bg-obsidian);
 }
 
 .testimonials-container {
@@ -1470,7 +1458,7 @@ body.hover-active .custom-cursor-dot {
 .testimonial-quote {
   font-size: clamp(1.4rem, 2.5vw, 2.1rem);
   line-height: 1.5;
-  color: #FAF9F6;
+  color: var(--charcoal);
   margin-bottom: 30px;
 }
 
@@ -1491,7 +1479,7 @@ body.hover-active .custom-cursor-dot {
 .author-title {
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  opacity: 0.6;
+  color: var(--charcoal-muted);
 }
 
 .testimonial-dots {
@@ -1506,20 +1494,19 @@ body.hover-active .custom-cursor-dot {
   height: 6px;
   border-radius: 50%;
   border: none;
-  background-color: rgba(250, 249, 246, 0.2);
+  background-color: rgba(30, 30, 28, 0.15);
   transition: background-color 0.4s ease, transform 0.4s ease;
   padding: 0;
 }
 
 .dot-btn.active {
-  background-color: var(--accent-gold);
+  background-color: var(--charcoal);
   transform: scale(1.4);
-  box-shadow: 0 0 8px var(--accent-gold);
 }
 
 /* 13. MINIMAL CONTACT & ATELIER FOOTER */
 .contact-section {
-  background-color: var(--bg-obsidian);
+  background-color: var(--bg-slate);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1545,7 +1532,6 @@ body.hover-active .custom-cursor-dot {
   font-size: clamp(2rem, 4vw, 3.8rem);
   line-height: 1.2;
   margin-bottom: 30px;
-  text-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
 .contact-desc {
@@ -1611,7 +1597,7 @@ body.hover-active .custom-cursor-dot {
   width: 100%;
   background: none;
   border: none;
-  border-bottom: 1px solid rgba(250, 249, 246, 0.12);
+  border-bottom: 1px solid var(--border-color);
   padding: 12px 0;
   font-family: var(--font-sans);
   font-size: 0.9rem;
@@ -1631,8 +1617,7 @@ body.hover-active .custom-cursor-dot {
   font-size: 0.65rem;
   letter-spacing: 0.2em;
   font-weight: 500;
-  color: var(--charcoal);
-  opacity: 0.5;
+  color: var(--charcoal-muted);
   pointer-events: none;
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), 
               opacity 0.4s ease;
@@ -1653,11 +1638,11 @@ body.hover-active .custom-cursor-dot {
   border-color: var(--accent-gold);
 }
 
-/* Gold background swiping submit button */
+/* Charcoal swiping submit button */
 .form-submit-btn {
   width: 100%;
   height: 60px;
-  border: 1px solid var(--accent-gold);
+  border: 1px solid var(--charcoal);
   background: none;
   position: relative;
   overflow: hidden;
@@ -1670,7 +1655,7 @@ body.hover-active .custom-cursor-dot {
   font-size: 0.72rem;
   letter-spacing: 0.25em;
   font-weight: 600;
-  color: var(--accent-gold);
+  color: var(--charcoal);
   z-index: 2;
   transition: color 0.4s ease;
 }
@@ -1681,7 +1666,7 @@ body.hover-active .custom-cursor-dot {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: var(--accent-gold);
+  background-color: var(--charcoal);
   transform: translateY(101%);
   transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   z-index: 1;
@@ -1692,7 +1677,7 @@ body.hover-active .custom-cursor-dot {
 }
 
 .form-submit-btn:hover .btn-text {
-  color: var(--soft-black);
+  color: var(--bg-cream);
 }
 
 /* Atelier Footer styling */
@@ -1701,7 +1686,7 @@ body.hover-active .custom-cursor-dot {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid rgba(250, 249, 246, 0.06);
+  border-top: 1px solid var(--border-color);
   padding-top: 30px;
   margin-top: 80px;
 }
@@ -1709,7 +1694,7 @@ body.hover-active .custom-cursor-dot {
 .footer-left span {
   font-size: 0.6rem;
   letter-spacing: 0.15em;
-  opacity: 0.4;
+  color: var(--charcoal-muted);
 }
 
 .footer-right {
@@ -1721,13 +1706,11 @@ body.hover-active .custom-cursor-dot {
   font-size: 0.6rem;
   letter-spacing: 0.15em;
   font-weight: 500;
-  opacity: 0.5;
-  color: var(--charcoal);
+  color: var(--charcoal-muted);
 }
 
 .footer-link:hover {
-  color: var(--accent-gold);
-  opacity: 1;
+  color: var(--charcoal);
 }
 
 /* Contact & Footer responsiveness */
@@ -1788,3 +1771,115 @@ body.hover-active .custom-cursor-dot {
 .delay-2 { transition-delay: 0.3s; }
 .delay-3 { transition-delay: 0.45s; }
 .delay-4 { transition-delay: 0.6s; }
+
+/* 15. LAZY IMAGE LOADING TRANSITIONS */
+.lazy-img {
+  opacity: 0;
+  transition: opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), 
+              filter 0.9s ease;
+  filter: blur(4px);
+  will-change: opacity, filter;
+}
+
+.lazy-img.lazy-loaded {
+  opacity: 1;
+  filter: blur(0);
+}
+
+/* Hero video full-screen fix for video element */
+.hero-bg-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(85%) contrast(102%) brightness(80%);
+}
+
+/* Gallery mobile overlay: use charcoal tint instead of off-white opacity */
+@media (max-width: 1024px) {
+  .gallery-overlay {
+    opacity: 1;
+    background-color: rgba(250, 249, 246, 0.7);
+    backdrop-filter: none;
+    padding: 25px;
+    border: none;
+  }
+  .gallery-overlay-link {
+    display: none;
+  }
+}
+
+/* Hamburger active shapes - charcoal */
+.hamburger-btn.is-active .hamburger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger-btn.is-active .hamburger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger-btn.is-active .hamburger-line:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile nav hover: use charcoal accent */
+.mobile-nav-links a:hover {
+  color: var(--accent-gold);
+  transform: scale(1.05) !important;
+}
+
+/* Navigation scroll state: swap to cream glass for beige theme */
+.floating-header.is-scrolled {
+  background-color: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Tour blueprint line: switch to charcoal for the beige panels */
+.tour-blueprint-line {
+  fill: none;
+  stroke: var(--charcoal);
+  stroke-width: 0.8px;
+  stroke-opacity: 0.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Philosophy section: beige background */
+.philosophy-section {
+  background-color: var(--bg-slate);
+}
+
+/* Collection section: warm beige */
+.collection-section {
+  background-color: var(--bg-obsidian);
+}
+
+/* Timeline section: cream */
+.timeline-section {
+  background-color: var(--bg-slate);
+}
+
+/* Step number: use accent-gold (brass) */
+.step-num {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--accent-gold);
+  margin-bottom: 20px;
+}
+
+/* Step desc: charcoal muted */
+.step-desc {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--charcoal-muted);
+}
+
+/* Showroom 3D section: linen background (the 360 panorama is its own texture) */
+.showroom-3d-section {
+  background-color: var(--bg-obsidian);
+}
+
+/* Gallery section: beige */
+.gallery-section {
+  background-color: var(--bg-cream);
+}
